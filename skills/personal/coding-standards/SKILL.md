@@ -16,7 +16,7 @@ My standards for the languages and tools I actually use. **Read only the referen
 | `references/doc-comments.md` | Writing or reviewing a comment in `.ts`/`.tsx`/`.js`/`.jsx`. JSDoc/TSDoc over inline `//` for named declarations. |
 | `references/third-party-encapsulation.md` | Wrapping a library in a hook or utility — or deciding not to. Covers when a wrapper earns its keep and when it's pure indirection. |
 | `references/go-style.md` | Any `.go` work. Function, handler, and service size; unexported-by-default; when to split a file or package. |
-| `references/prisma-migrations.md` | Anything under `prisma/` or a `.prisma` file. `migrate dev` vs. `deploy` vs. `resolve`, drift, drops, and why never `db push`. |
+| `references/prisma-migrations.md` | Anything under `prisma/` or a `.prisma` file. `migrate dev` vs. `deploy` vs. `resolve`, drift, drops, and when to avoid `db push`. |
 
 Common combinations: a React component pulls `typescript-style` + `react-preferences`; add `doc-comments` if you're documenting anything, and `third-party-encapsulation` if a library is involved.
 
@@ -24,10 +24,11 @@ Common combinations: a React component pulls `typescript-style` + `react-prefere
 
 When you look at any given piece of code, you should be able to tell what everything does. Names, structure, and size should make each part self-explanatory without hunting through the file or jumping elsewhere.
 
-Everything in the references serves that. The size numbers are soft signals for *reconsider this*, not hard limits — and the default answer to "this file is long" is to extract **within the same file**, not to spawn a new one. Only reuse across files justifies a new file.
+Everything in the references serves that. The size numbers are soft signals for *reconsider this*, not hard limits — and the default answer to "this file is long" is to extract **within the same file**, not to spawn a new one. Move a helper, hook, or sub-component into its own file only when another file needs it.
 
 ## Applying them
 
+- Follow explicit project instructions where they differ from these defaults.
 - Follow the standards in code you write or change. Don't reformat untouched surrounding code to match.
 - Where an existing file consistently does something else, match the file and mention the divergence — don't half-migrate it mid-task.
 - These are my preferences, not universal law. If a standard actively fights the task, say so rather than contorting the code around it.

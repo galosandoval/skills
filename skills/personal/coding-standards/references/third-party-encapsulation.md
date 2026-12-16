@@ -10,7 +10,9 @@ Wrap third-party libraries in custom hooks or utilities to:
 
 ## Pattern
 
-Create a custom hook in `hooks/` that wraps the library:
+Keep the wrapper private in the file that uses it. When a second file needs it, move the wrapper into a shared file and export it. For a hook, use `hooks/`. See [TypeScript colocation](typescript-style.md#code-colocation).
+
+This example shows a hook after a second file needs it.
 
 ```typescript
 // hooks/use-translations.ts
