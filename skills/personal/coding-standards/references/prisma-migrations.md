@@ -2,6 +2,8 @@
 
 ## Workflow
 
+Use the project’s package runner for the Prisma commands below. Follow any stricter project rules on schema changes.
+
 - Always use `prisma migrate dev --name <name>` to create a migration — never write migration files manually from scratch or apply SQL directly to the DB
 - After generating a migration, you can (and should) edit the SQL manually if needed (e.g. add `IF EXISTS`, data backfills, custom indexes)
 - Use `prisma migrate resolve --applied <migration-name>` only when a migration was applied to the DB outside of Prisma (fixes `_prisma_migrations` discrepancy without re-running SQL)

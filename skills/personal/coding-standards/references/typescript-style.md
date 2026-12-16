@@ -4,7 +4,7 @@
 
 ## File Size Guidelines
 
-These are soft guidelines to encourage readable, maintainable code (not hard limits).
+Use these sizes as prompts to review readability. Extract smaller pieces **within the same file** first. Move a piece to its own file only when a second file needs it.
 
 ### React Components
 
@@ -21,13 +21,16 @@ These are soft guidelines to encourage readable, maintainable code (not hard lim
   - Extracting helper functions or private methods **in the same file**, placed nearby
   - Breaking into smaller, single-responsibility functions
   - Using early returns to reduce nesting
-- Prefer keeping extracted code in the same file; only move to a new file when it's reused elsewhere
 
 ## Code Colocation
 
 - **Keep code close to where it's used** - Helper functions, hooks, and sub-components should live near their consumers
 - **Don't export unless needed elsewhere** - Keep functions unexported/private until they're actually used in other files
 - **Only extract to separate files when reused** - If a function is only used in one place, keep it in the same file
+
+## Tests
+
+Place each test file beside the production file it covers, for example `cart.test.ts` beside `cart.ts`. Avoid `__tests__/` directories. Follow the project’s test runner and environment settings.
 
 ## When Files Get Large
 
