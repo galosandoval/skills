@@ -67,6 +67,10 @@ Where even the batches can't stay green alone, they share an integration branch 
 
 ## Common questions
 
+**Does publishing an issue start an agent run?**
+
+`to-tickets` leaves `ready-for-agent` off every new issue, even an unblocked leaf. A human decides when to start a run. Follow the repository’s pipeline guide.
+
 **It produced twelve tickets for a three-line change.**
 Over-decomposition is the most reported friction on this skill, and it is consistent across practitioners: the [model](https://www.aihero.dev/ai-coding-dictionary/model) defaults to atomic units and loses the grouping that would make them meaningful. The quiz step exists for exactly this — ask it to merge, and it will. The deeper answer is that the tickets have a floor: if the whole change fits in one context window, you don't need this skill at all. Go straight to [implement](./implement.md).
 
